@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     
     <!-- Google tag (gtag.js) -->
@@ -17,131 +17,100 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Fangbo Si (司方博), Assistant Professor of Accounting at Jinan University (暨南大学).">
     <meta name="keywords" content="Fangbo Si, 司方博, Jinan University, 暨南大学, accounting, finance, professor">
-    <style>
-        body {
-            font-family: Georgia, "Times New Roman", serif;
-            max-width: 850px;
-            margin: 40px auto;
-            line-height: 1.6;
-            color: #222;
-            padding: 0 20px;
-        }
-        h1 {
-            margin-bottom: 5px;
-        }
-        h2 {
-            border-bottom: 1px solid #ccc;
-            padding-bottom: 5px;
-            margin-top: 40px;
-        }
-        a {
-            color: #0645ad;
-            text-decoration: none;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-        .header {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-        .header p {
-            margin: 4px 0;
-            line-height: 1.3;
-        }
-        .header h1 {
-            margin-top: 0;
-        margin-bottom: 10px;
-        }
-        .profile-img {
-            width: 180px;
-            border-radius: 5px;
-        }
-        .pub-list li {
-            margin-bottom: 18px;
-        }
-        .lang-switch {
-            text-align: right;
-            margin-bottom: 15px;
-            font-size: 18px;
-            font-weight: bold;
-        }
-        .lang-switch a {
-            cursor: pointer;
-            color: #0645ad;
-            text-decoration: none;
-            margin: 0 4px;
-        }
-        .lang-switch a:hover {
-            text-decoration: underline;
-        }
-        .cn { display: none; }
-        .en, .cn {
-            width: 100%;
-        }
-        @media (max-width: 600px) {
-    body {
-        margin: 20px auto;
-        padding: 0 16px;
-        font-size: 16px;
-    }
 
-    .header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-    }
-
-    .profile-img {
-        width: 140px;
-        height: auto;
-    }
-
-    .header .en,
-    .header .cn {
-        width: 100%;
-    }
+<style>
+*{box-sizing:border-box}
+:root{--blue:#164e83;--gray:#505b65;--rule:#d3dce3}
+body{font:16px/1.58 Georgia,"Times New Roman","Songti SC",SimSun,serif;color:#222;max-width:890px;margin:28px auto 60px;padding:0 20px;overflow-wrap:anywhere}
+html[lang=en] .cn,html[lang=zh-CN] .en,[hidden]{display:none!important}
+a,summary{color:var(--blue);text-decoration:none;cursor:pointer}
+a:hover,summary:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.languages{text-align:right;margin-bottom:16px}
+.languages a{padding:6px}
+.languages a[aria-current]{font-weight:bold;color:#222;text-decoration:underline;text-underline-offset:4px}
+.header{display:flex;align-items:center;gap:30px}
+.header p{margin:4px 0;line-height:1.45}
+.profile-img{width:172px;max-width:38%;height:auto;border-radius:5px}
+h1{font-size:34px;line-height:1.2;margin:0 0 10px}
+nav{display:flex;flex-wrap:wrap;gap:6px 20px;padding:11px 0;border-block:1px solid var(--rule);margin:25px 0 0;font-size:16px}
+h2{font-size:24px;line-height:1.3;margin:36px 0 16px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+h3{font-size:18px;margin:18px 0 6px}
+section{scroll-margin-top:14px}
+ul,ol{padding-left:1.45em;margin:8px 0}
+li{margin:6px 0}
+.papers li{margin:0 0 21px;padding-left:4px;line-height:1.48}
+.papers li::marker,.authors,.memory,footer{color:var(--gray)}
+.paper-title{font-size:17px;font-weight:600;color:#171717}
+.authors{font-size:15px;margin:2px 0}
+.journal{font-size:16px}
+.doi{font-size:14px;white-space:nowrap;margin-left:5px}
+details{margin-top:4px;font-size:15px}
+details p{white-space:pre-line;margin:6px 0 0;border-left:2px solid var(--rule);padding-left:14px}
+.memory{font-style:italic}
+.dates{list-style:none;padding:0}
+.dates li{display:grid;grid-template-columns:108px 1fr;gap:12px;margin:8px 0}
+.dates .year{color:var(--gray)}
+footer{margin-top:32px;border-top:1px solid var(--rule);padding-top:16px}
+@media(max-width:600px){
+ body{margin:14px auto 36px;padding:0 16px}
+ .header{flex-direction:column;align-items:flex-start;gap:14px}
+ .profile-img{width:138px}
+ nav{gap:6px 15px}
+ h2{font-size:22px;margin-top:28px}
+ .dates li{grid-template-columns:1fr;gap:0;margin:12px 0}
 }
-    </style>
-    <script>
-        function switchLang(lang) {
-            document.querySelectorAll('.en').forEach(el => {
-                el.style.display = (lang === 'en') ? 'block' : 'none';
-            });
-
-            document.querySelectorAll('.cn').forEach(el => {
-                el.style.display = (lang === 'cn') ? 'block' : 'none';
-            });
-        }
-    </script>
+</style>
+<script>
+const preferred = new URLSearchParams(location.search).get('lang');
+let saved;
+try {saved=localStorage.getItem('language')} catch {}
+function applyLanguage(lang){
+  document.documentElement.lang=lang==='zh'?'zh-CN':'en';
+  try {localStorage.setItem('language',lang)} catch {}
+  document.querySelectorAll('[data-lang]').forEach(a=>{
+    if(a.dataset.lang===lang) a.setAttribute('aria-current','true');
+    else a.removeAttribute('aria-current');
+  });
+}
+applyLanguage(['zh','en'].includes(preferred)?preferred:saved);
+</script>
 </head>
-
-<body>
-    
-<div class="lang-switch">
-    <a onclick="switchLang('en')">English</a> |
-    <a onclick="switchLang('cn')">中文</a>
+<body id="top">
+<div class="languages">
+  <a href="?lang=en" lang="en" data-lang="en">English</a> ·
+  <a href="?lang=zh" lang="zh-CN" data-lang="zh">中文</a>
 </div>
-
 <div class="header">
-    <img src="profile.jpg" class="profile-img">
+    <img src="profile.jpg" class="profile-img" alt="Fangbo Si 司方博" onerror="this.hidden=true">
     <div class="en">
         <h1>Fangbo Si</h1>
         <p>Assistant Professor</p>
         <p>Department of Accounting, School of Management, Jinan University</p>
-        <p>601 Huangpu Avenue, Guangzhou, China, 510632</p>
+        <p>601 Huangpu Avenue West, Guangzhou, China, 510632</p>
         <p>Email: <a href="mailto:sifangbo@jnu.edu.cn">sifangbo@jnu.edu.cn</a></p>
     </div>
     <div class="cn">
         <h1>司方博</h1>
         <p>助理教授</p>
         <p>暨南大学管理学院会计学系</p>
-        <p>广州市黄埔大道西601号(510632)</p>
+        <p>广州市天河区黄埔大道西601号暨南大学惠全楼771（510632）</p>
         <p>工作邮箱： <a href="mailto:sifangbo@jnu.edu.cn">sifangbo@jnu.edu.cn</a></p>
     </div>
 </div>
-
+<nav>
+  <a href="#about"><span class="en" lang="en">About</span><span class="cn" lang="zh-CN">关于我</span></a>
+  <a href="#education"><span class="en" lang="en">Education</span><span class="cn" lang="zh-CN">教育背景</span></a>
+  <a href="#publications"><span class="en" lang="en">Research</span><span class="cn" lang="zh-CN">论文</span></a>
+  <a href="#grants"><span class="en" lang="en">Grants</span><span class="cn" lang="zh-CN">课题项目</span></a>
+  <a href="#talks"><span class="en" lang="en">Presentations</span><span class="cn" lang="zh-CN">学术活动</span></a>
+  <a href="#teaching"><span class="en" lang="en">Teaching</span><span class="cn" lang="zh-CN">教学</span></a>
+  <a href="#service"><span class="en" lang="en">Service</span><span class="cn" lang="zh-CN">服务</span></a>
+  <a href="#honors"><span class="en" lang="en">Honors</span><span class="cn" lang="zh-CN">荣誉</span></a>
+  <a class="en" href="cv-en.pdf">English CV</a>
+  <a class="cn" href="cv-zh.pdf">中文简历</a>
+</nav>
+<section id="about">
 <div class="en">
 <h2>About Me</h2>
 <p>
@@ -149,12 +118,12 @@ I received my Ph.D. in Finance from Nanyang Technological University in 2021. I 
 I currently serve as Assistant Head of the Department of Accounting, Deputy Director of the Master of Professional Accounting (MPAcc) Center, and Deputy Director of the Center for Digital Accounting and Artificial Intelligence, roles that keep me both busy and engaged across research, teaching, and service. 
 </p>
 <p>
-My research sits at the intersection of empirical corporate finance, information disclosure, cybersecurity risk, and financial analysts, broadly driven by a curiosity about how information (and sometimes misinformation) shapes corporate decisions. 
+My research sits at the intersection of empirical corporate finance, disclosure, corporate governance, cybersecurity risk, financial analyst behavior, and the internationalization of Chinese firms, broadly driven by a curiosity about how information (and sometimes misinformation) shapes corporate decisions. 
 In my life, I try to follow a simple philosophy: <em>do good and do well</em>, the idea that shapes how I approach my work and daily interactions.
 Ultimately, I hope my work, whether in research, teaching, or service, contributes in small but meaningful ways to both academic knowledge and the broader community.</p>
-<p>
+<p class="memory">
  <em>In memory of my late Ph.D. advisor, Professor Jun-Koo Kang, whose patient mentorship and generous care will always remain with me.</em>
-<!--<a href="cv.pdf">[Download CV]</a>-->
+
 </p>
 </div>
 <div class="cn">
@@ -163,209 +132,172 @@ Ultimately, I hope my work, whether in research, teaching, or service, contribut
 我于 2021 年获得南洋理工大学金融学博士学位，毕业后加入暨南大学管理学院会计学系，任助理教授。我目前担任会计学系主任助理、会计专业硕士（MPAcc）中心副主任、数智会计与人工智能研究中心副主任等职务。
 </p>
 <p>
-我的研究主要在实证公司金融、信息披露、网络安全风险以及金融分析师等领域，核心关注点在于信息（有时也包括错误信息）如何影响企业决策。  
+我的研究领域包括实证公司金融、信息披露、公司治理、网络安全风险、金融分析师行为和中国企业出海，核心关注点在于信息（有时也包括错误信息）如何影响企业决策。  
 在生活中，我努力践行一个简单的理念：<em>do good and do well</em>。
 无论是在学术研究、教育教学还是学术服务方面，我都希望自己的工作能够以微小但有意义的方式，为学术知识的发展以及更广泛的社会贡献力量。
 </p>
-永远缅怀我的博士导师Jun-Koo Kang教授。他的谆谆教导与无私关怀，将一直伴随我。
-<!--<a href="cv.pdf">[Download CV]</a>-->
+<p class="memory">永远缅怀我的博士导师 Jun-Koo Kang 教授。他的谆谆教导与无私关怀，将一直伴随我。
+
 </p>
 </div>
-
+</section>
+<section id="education">
 <div class="en">
 <h2>Education</h2>
 <ul>
-    <li>Ph.D. in Finance, Nanyang Technological University, 2016-2021</li>
-    <li>M.S. in Economics, Chinese University of Hong Kong, 2013-2016</li>
-    <li>M.S. in Finance, Peking University HSBC Business School, 2013-2016</li>
-    <li>B.S. in Statistics, Peking University, 2009-2013</li>
-    <li>B.A. in Economics, Peking University, 2009-2013</li>
+    <li>Ph.D. in Finance, Nanyang Technological University, 2016–2021</li>
+    <li>M.S. in Economics, Chinese University of Hong Kong, 2013–2016</li>
+    <li>M.S. in Finance, Peking University HSBC Business School, 2013–2016</li>
+    <li>B.S. in Statistics, Peking University, 2010–2013</li>
+    <li>B.A. in Economics, Peking University, 2009–2013</li>
 </ul>
 </div>
 
 <div class="cn">
 <h2>教育背景</h2>
 <ul>
-    <li>新加坡南洋理工大学金融学博士，2016-2021</li>
-    <li>香港中文大学经济学硕士（双学位），2013-2016</li>
-    <li>北京大学汇丰商学院金融学硕士，2013-2016</li>
-    <li>北京大学理学（统计学）学士（双学位），2009-2013</li>
-    <li>北京大学经济学（财政学）学士，2009-2013</li>
+    <li>新加坡南洋理工大学金融学博士，2016–2021</li>
+    <li>香港中文大学经济学硕士（双学位），2013–2016</li>
+    <li>北京大学汇丰商学院金融学硕士（双学位），2013–2016</li>
+    <li>北京大学理学（统计学）学士（双学位），2010–2013</li>
+    <li>北京大学经济学（财政学）学士（双学位），2009–2013</li>
 </ul>
 </div>
+</section>
 
-<div class="en">
-<h2>Publications</h2>
-<ul class="pub-list">
-    <li>
-        <strong>Profiting from Cyberattacks at Rivals: Evidence from Insider Trading</strong><br>
-        <em>Journal of Law and Economics</em>, forthcoming, 2027<br>
-        Coworked with Jun-Koo Kang and Jungmin Kim
-    </li>
-    <li>
-        <strong>Talking down the competitors: How do investment banking relationships influence analysts’ forecasts?</strong>
-            <a href="https://doi.org/10.1111/1911-3846.13018">[DOI]</a><br>
-        <em>Contemporary Accounting Research</em>, 2025<br>
-        Coworked with Xiaoxu Yu and Huai Zhang
-    </li>
-    <li>
-        <strong>Minority state ownership and firm performance: Evidence from the Chinese stock market crash in 2015</strong>
-            <a href="https://doi.org/10.1111/fima.12442">[DOI]</a><br>
-        <em>Financial Management</em>, 2024<br>
-        Coworked with Xiumei Liu, Chenxin Xie, and Lu Xie
-    </li>
-    <li>
-        <strong>Credit default swaps and shareholder monitoring</strong>
-            <a href="https://doi.org/10.1016/j.irfa.2024.103154">[DOI]</a><br>
-        <em>International Review of Financial Analysis</em>, 2024<br>
-        Coworked with Qiankun Gu, Dongmin Kong, Xi Xiong, and Xiaoxu Yu
-    </li>
+<section id="publications">
+<h2><span class="en" lang="en">Publications</span><span class="cn" lang="zh-CN">已发表论文</span></h2>
+<ol class="papers">
+  <li>
+    <span class="paper-title">Profiting from Cyberattacks at Rivals: Evidence from Insider Trading</span>
+    <div class="authors"><span class="en" lang="en">with </span><span class="cn" lang="zh-CN">合作者：</span>Jun-Koo Kang and Jungmin Kim</div>
+    <div class="journal"><em>Journal of Law and Economics</em>, forthcoming, 2027</div>
+    <details hidden>
+      <summary><span class="en" lang="en">Abstract</span><span class="cn" lang="zh-CN">摘要</span></summary>
+      <p class="abstract"><!-- 在这里粘贴摘要，保存后自动显示折叠按钮。 --></p>
+    </details>
+  </li>
+  <li>
+    <span class="paper-title">Talking down the competitors: How do investment banking relationships influence analysts’ forecasts?</span> <a class="doi" href="https://doi.org/10.1111/1911-3846.13018" aria-label="DOI 10.1111/1911-3846.13018">[DOI]</a>
+    <div class="authors"><span class="en" lang="en">with </span><span class="cn" lang="zh-CN">合作者：</span>Xiaoxu Yu and Huai Zhang</div>
+    <div class="journal"><em>Contemporary Accounting Research</em>, 2025</div>
+    <details hidden>
+      <summary><span class="en" lang="en">Abstract</span><span class="cn" lang="zh-CN">摘要</span></summary>
+      <p class="abstract"><!-- 在这里粘贴摘要，保存后自动显示折叠按钮。 --></p>
+    </details>
+  </li>
+  <li>
+    <span class="paper-title">Minority state ownership and firm performance: Evidence from the Chinese stock market crash in 2015</span> <a class="doi" href="https://doi.org/10.1111/fima.12442" aria-label="DOI 10.1111/fima.12442">[DOI]</a>
+    <div class="authors"><span class="en" lang="en">with </span><span class="cn" lang="zh-CN">合作者：</span>Xiumei Liu, Chenxin Xie, and Lu Xie</div>
+    <div class="journal"><em>Financial Management</em>, 2024</div>
+    <details hidden>
+      <summary><span class="en" lang="en">Abstract</span><span class="cn" lang="zh-CN">摘要</span></summary>
+      <p class="abstract"><!-- 在这里粘贴摘要，保存后自动显示折叠按钮。 --></p>
+    </details>
+  </li>
+  <li>
+    <span class="paper-title">Credit default swaps and shareholder monitoring</span> <a class="doi" href="https://doi.org/10.1016/j.irfa.2024.103154" aria-label="DOI 10.1016/j.irfa.2024.103154">[DOI]</a>
+    <div class="authors"><span class="en" lang="en">with </span><span class="cn" lang="zh-CN">合作者：</span>Qiankun Gu, Dongmin Kong, Xi Xiong, and Xiaoxu Yu</div>
+    <div class="journal"><em>International Review of Financial Analysis</em>, 2024</div>
+    <details hidden>
+      <summary><span class="en" lang="en">Abstract</span><span class="cn" lang="zh-CN">摘要</span></summary>
+      <p class="abstract"><!-- 在这里粘贴摘要，保存后自动显示折叠按钮。 --></p>
+    </details>
+  </li>
+</ol>
+</section>
 
+<section id="revision">
+<h2><span class="en" lang="en">Papers under Revision</span><span class="cn" lang="zh-CN">返修论文</span></h2>
+<ol class="papers">
+  <!-- 论文汇报于：American University, Baruch College, Boston University, Jinan University, the University of Wisconsin, and the 2025 Haskayne and Fox Accounting Research Conference -->
+  <li>
+    <span class="paper-title">Unintended Consequences of Disclosure Mandates: Evidence from the Sunshine Act and Pharmaceutical Marketing</span>
+    <div class="authors"><span class="en" lang="en">with </span><span class="cn" lang="zh-CN">合作者：</span>Edward J. Riedl, Scarlett Song, and Yue Zhang</div>
+    <div class="journal"><em>Journal of Accounting Research</em></div>
+  </li>
+  <li>
+    <span class="paper-title">Shareholder Financial Difficulties and Firms’ Risk-Shifting Behavior: Evidence from the 2003 Mutual Fund Scandal</span>
+    <div class="authors"><span class="en" lang="en">with </span><span class="cn" lang="zh-CN">合作者：</span>Jun-Koo Kang, Xiao Li, and Xiaoxu Yu</div>
+    <div class="journal"><em>Journal of Accounting, Auditing &amp; Finance</em></div>
+  </li>
+  <li>
+    <span class="paper-title">A Relief or a Warning: How do firms respond to competitors’ forced delistings?</span>
+    <div class="authors"><span class="en" lang="en">with </span><span class="cn" lang="zh-CN">合作者：</span>Tianquan Jin, Ming Lu, and Xiaoxu Yu</div>
+    <div class="journal"><em>Journal of Business Research</em></div>
+  </li>
+  <li>
+    <span class="paper-title">The Echo of Delisting: How Competitors’ Forced Delistings Improve Capital Market Information Efficiency</span>
+    <div class="authors"><span class="en" lang="en">with </span><span class="cn" lang="zh-CN">合作者：</span>Tianquan Jin, Jinhai Wang, and Xiaoxu Yu</div>
+    <div class="journal"><em>Corporate Governance: An International Review</em></div>
+  </li>
+  <li>
+    <span class="paper-title">Cybersecurity Risk and Corporate Maturity Mismatch: Evidence from China</span>
+    <div class="authors"><span class="en" lang="en">with </span><span class="cn" lang="zh-CN">合作者：</span>Yingxuan Liu and Huan Dou</div>
+    <div class="journal"><em>International Review of Financial Analysis</em></div>
+  </li>
+  <li>
+    <span class="paper-title">The Unintended Effect of Financial Reporting Quality on Corporate ESG Performance</span>
+    <div class="authors"><span class="en" lang="en">with </span><span class="cn" lang="zh-CN">合作者：</span>Tianquan Jin, Ming Lu, and Xiaoxu Yu</div>
+    <div class="journal"><em>Abacus</em></div>
+  </li>
+  <li>
+    <span class="paper-title"><span class="en" lang="en">Recent Advances in Research on the Internationalization of Chinese Firms</span><span class="cn" lang="zh-CN">中国企业出海研究新进展</span></span>
+    <div class="authors"><span class="en" lang="en">with </span><span class="cn" lang="zh-CN">合作者：</span><span class="en" lang="en">Qinwei Chi and Wenjing Li</span><span class="cn" lang="zh-CN">池勤伟、黎文靖</span></div>
+    <div class="journal"><span class="en" lang="en"><em>Economic Perspectives</em> (in Chinese)</span><span class="cn" lang="zh-CN">《经济学动态》</span></div>
+  </li>
+</ol>
+</section>
+
+<section id="working">
+<h2><span class="en" lang="en">Working Papers</span><span class="cn" lang="zh-CN">其他工作论文</span></h2>
+<ol class="papers">
+  <li>
+    <span class="paper-title">Supply-Chain Common Ownership and Mutual Fund Proxy Voting: Evidence from Shareholder-sponsored Proposals on Antitakeover Provisions</span>
+    <div class="authors"><span class="en" lang="en">with </span><span class="cn" lang="zh-CN">合作者：</span>Tao Chen, Yuzi Chen, and Jun-Koo Kang</div>
+  </li>
+  <li>
+    <span class="paper-title">Insider Trading Opportunities and Disclosure Quality: Evidence from China's Northbound Investor Identification Reform</span>
+    <div class="authors"><span class="en" lang="en">with </span><span class="cn" lang="zh-CN">合作者：</span>Pinggui Rao, Hanwen Xu, Huai Zhang, and Xiangyu Zhong</div>
+  </li>
+  <li>
+    <span class="paper-title">Sudden Exposures to Air Pollution and Mutual Funds’ Green Investment: Evidence from Corporate Site Visits</span>
+    <div class="authors"><span class="en" lang="en">with </span><span class="cn" lang="zh-CN">合作者：</span>Tao Chen, Yuzi Chen, and Zihan Zhou</div>
+  </li>
+</ol>
+</section>
+
+<section id="grants">
+<h2><span class="en" lang="en">Research Grants</span><span class="cn" lang="zh-CN">课题项目</span></h2>
+<ul class="dates">
+  <li><span class="year">2023</span><div><span class="en" lang="en"><strong>National Natural Science Foundation of China</strong><br>Young Scientists Fund · Principal Investigator · No. 72302100<br>Digital Asset Security Risks: Measurement, Economic Consequences, and Governance Mechanisms</span><span class="cn" lang="zh-CN"><strong>国家自然科学基金青年项目（主持）</strong><br>企业数字资产的安全风险：测度、经济后果和治理机制研究（72302100）</span></div></li>
+  <li><span class="year">2023</span><div><span class="en" lang="en"><strong>National Social Science Fund of China</strong><br>Major Project · Subproject Leader · No. 23&amp;ZD089<br>Institutional Design and Implementation Pathways for Integrating the Digital and Real Economies</span><span class="cn" lang="zh-CN"><strong>国家社会科学基金重大项目（子课题负责人）</strong><br>推进数字经济与实体经济有效融合的制度设计与实现路径研究（23&amp;ZD089）</span></div></li>
 </ul>
-</div>
-
-<div class="cn">
-<h2>已发表论文</h2>
-<ul class="pub-list">
-    <li>
-        <strong>Profiting from Cyberattacks at Rivals: Evidence from Insider Trading</strong><br>
-        <em>Journal of Law and Economics</em>, Forthcoming, 2027<br>
-        合作者：Jun-Koo Kang and Jungmin Kim
-    </li>
-    <li>
-        <strong>Talking down the competitors: How do investment banking relationships influence analysts’ forecasts?</strong>
-            <a href="https://doi.org/10.1111/1911-3846.13018">[DOI]</a><br>
-        <em>Contemporary Accounting Research</em>, 2025<br>
-        合作者：Xiaoxu Yu and Huai Zhang
-    </li>
-    <li>
-        <strong>Minority state ownership and firm performance: Evidence from the Chinese stock market crash in 2015</strong>
-            <a href="https://doi.org/10.1111/fima.12442">[DOI]</a><br>
-        <em>Financial Management</em>, 2024<br>
-        合作者：Xiumei Liu, Chenxin Xie, and Lu Xie
-    </li>
-    <li>
-        <strong>Credit default swaps and shareholder monitoring</strong>
-            <a href="https://doi.org/10.1016/j.irfa.2024.103154">[DOI]</a><br>
-        <em>International Review of Financial Analysis</em>, 2024<br>
-        合作者：Qiankun Gu, Dongmin Kong, Xi Xiong, and Xiaoxu Yu
-    </li>
-
+<h3><span class="en" lang="en">Teaching Innovation Grant</span><span class="cn" lang="zh-CN">教学改革项目</span></h3>
+<ul class="dates">
+  <li><span class="year">2026</span><div><span class="en" lang="en"><strong>Jinan University Teaching Quality and Reform Program</strong><br>AI+ Initiative · Principal Investigator<br>AI-Enhanced Teaching of Principles of Corporate Finance</span><span class="cn" lang="zh-CN"><strong>暨南大学教学质量与教学改革工程项目“人工智能+”专项（主持）</strong><br>人工智能赋能《财务学原理》</span></div></li>
 </ul>
-</div>
+</section>
 
-<div class="en">
-<h2>Working Papers</h2>
-<ul class="pub-list">
-    <li>
-        <strong>Unintended Consequences of Disclosure Mandates: Evidence from the Sunshine Act and Pharmaceutical Marketing</strong><br>
-        Revise & Resubmit, <em>Journal of Accounting Research</em><br>
-        Coworked with Edward J. Riedl, Scarlett Song, and Yue Zhang<br>
-    </li>
-    <li>
-        <strong>Shareholder Financial Difficulties and Firms’ Risk-Shifting Behavior: Evidence from the 2003 Mutual Fund Scandal</strong><br>
-        Revise & Resubmit, <em>Journal of Accounting, Auditing, and Finance</em><br>
-        Coworked with Jun-Koo Kang, Xiao Li and Xiaoxu Yu
-    </li>
-    <li>
-        <strong>A Relief or a Warning: How do firms respond to competitors’ forced delistings?</strong><br>
-        Revise & Resubmit, <em>Journal of Business Research</em><br>
-        Coworked with Tianquan Jin, Ming Lu, and Xiaoxu Yu
-    </li>
-    <li>
-        <strong>The Echo of Delisting: How Competitors’ Forced Delistings Improve Capital Market Information Efficiency</strong><br>
-        Revise & Resubmit, <em>Corporate Governance: An International Review</em><br>
-        Coworked with Tianquan Jin, Jinhai Wang, and Xiaoxu Yu
-    </li>
-    <li>
-        <strong>Cybersecurity Risk and Corporate Maturity Mismatch: Evidence from China</strong><br>
-        Revise & Resubmit, <em>International Review of Financial Analysis</em><br>
-        Coworked with Yingxuan Liu and Huan Dou
-    </li>
-    <li>
-        <strong>The Unintended Effect of Financial Reporting Quality on Corporate ESG Performance</strong><br>
-        Revise & Resubmit, <em>Abacus</em><br>
-        Coworked with Tianquan Jin, Ming Lu, and Xiaoxu Yu
-    </li>
-    <li>
-        <strong>Recent Advances in Research on the Internationalization of Chinese Firms</strong><br>
-        Revise & Resubmit, <em>Economic Perspectives</em> (Chinese)<br>
-        Coworked with Qinwei Chi and Wenjing Li
-    </li>
-
+<section id="talks">
+<h2><span class="en" lang="en">Presentations and Discussions</span><span class="cn" lang="zh-CN">学术报告与会议交流</span></h2>
+<h3><span class="en" lang="en">Seminar Presentations</span><span class="cn" lang="zh-CN">高校学术报告</span></h3>
+<ul class="dates">
+  <li><span class="year">2026</span><div><span class="en" lang="en">Zhejiang University, Fudan University, Lingnan University, and Sun Yat-sen University</span><span class="cn" lang="zh-CN">浙江大学经济学院、复旦大学管理学院、香港岭南大学商学院、中山大学岭南学院</span></div></li>
 </ul>
-</div>
-
-<div class="cn">
-<h2>工作论文</h2>
-<ul class="pub-list">
-    <li>
-        <strong>Unintended Consequences of Disclosure Mandates: Evidence from the Sunshine Act and Pharmaceutical Marketing</strong><br>
-        返修中，<em>Journal of Accounting Research</em><br>
-        合作者：Edward J. Riedl, Scarlett Song, and Yue Zhang<br>
-        论文汇报于：American University, Baruch College, Boston University, Jinan University, the University of Wisconsin, and the 2025 Haskayne and Fox Accounting Research Conference
-    </li>
-    <li>
-        <strong>Shareholder Financial Difficulties and Firms’ Risk-Shifting Behavior: Evidence from the 2003 Mutual Fund Scandal</strong><br>
-        返修中，<em>Journal of Accounting, Auditing, and Finance</em><br>
-        合作者：Jun-Koo Kang, Xiao Li and Xiaoxu Yu
-    </li>
-    <li>
-        <strong>A Relief or a Warning: How do firms respond to competitors’ forced delistings?</strong><br>
-        返修中，<em>Journal of Business Research</em><br>
-        合作者：Tianquan Jin, Ming Lu, and Xiaoxu Yu
-    </li>
-    <li>
-        <strong>The Echo of Delisting: How Competitors’ Forced Delistings Improve Capital Market Information Efficiency</strong><br>
-        返修中，<em>Corporate Governance: An International Review</em><br>
-        合作者：Tianquan Jin, Jinhai Wang, and Xiaoxu Yu
-    </li>
-    <li>
-        <strong>Cybersecurity Risk and Corporate Maturity Mismatch: Evidence from China</strong><br>
-        返修中，<em>International Review of Financial Analysis</em><br>
-        合作者：Yingxuan Liu and Huan Dou
-    </li>
-    <li>
-        <strong>The Unintended Effect of Financial Reporting Quality on Corporate ESG Performance</strong><br>
-        返修中，<em>Abacus</em><br>
-        合作者：Tianquan Jin, Ming Lu, and Xiaoxu Yu
-    </li>
-        <li>
-        <strong>中国企业出海研究新进展</strong><br>
-        返修中, <em>《经济学动态》</em><br>
-        合作者：Qinwei Chi and Wenjing Li
-    </li>
+<h3><span class="en" lang="en">Conference Presentations</span><span class="cn" lang="zh-CN">会议报告</span></h3>
+<ul class="dates">
+  <li><span class="year">2025</span><div><span class="en" lang="en">Jinan University–Hong Kong Young Accounting Scholars Forum</span><span class="cn" lang="zh-CN">暨南大学—香港青年会计学者论坛</span></div></li>
+  <li><span class="year">2024</span><div><span class="en" lang="en">36th Asian Finance Association Annual Conference (<em>Best Paper Finalist</em>)<br>Jinan University–Lingnan University Joint Academic Conference</span><span class="cn" lang="zh-CN">第36届 AsianFA 学术会议（<em>Best Paper Finalist</em>）<br>暨南大学—岭南大学联合学术会议</span></div></li>
 </ul>
-</div>
-
-<div class="en">
-<h2>Research Grants</h2>
-<ul class="pub-list">
-    <li>
-        <strong>The Security Risk of Digital Assets: Measurement, Economic Consequences, and Coping Mechanism</strong><br> 
-        PI, Young Scientist Fund of the National Natural Science Foundation of China, 2023
-    </li>
-    <li>
-        <strong>Research on Institutional Design and Implementation Path for Promoting the Effective Integration of Digital Economy and Real Economy</strong><br>
-        Co-PI, Major Project of the National Social Science Fund of China, 2023
-    </li>
+<h3><span class="en" lang="en">Conference Discussions</span><span class="cn" lang="zh-CN">会议点评</span></h3>
+<ul class="dates">
+  <li><span class="year">2026</span><div><span class="en" lang="en">China Journal of Accounting Research Conference<br>8th China Finance and Policy Forum</span><span class="cn" lang="zh-CN">China Journal of Accounting Research 学术会议<br>第八届中国金融学术与政策论坛</span></div></li>
+  <li><span class="year">2024</span><div><span class="en" lang="en">Inaugural Symposium for Young Accounting Scholars in China</span><span class="cn" lang="zh-CN">第一届中国会计学优秀青年学者研讨会</span></div></li>
+  <li><span class="year">2023</span><div><span class="en" lang="en">CAFR Special Issue Conference (<em>Best Discussant</em>)</span><span class="cn" lang="zh-CN">CAFR Special Issue 学术会议（<em>Best Discussant</em>）</span></div></li>
 </ul>
-</div>
-
-<div class="cn">
-<h2>课题项目</h2>
-<ul class="pub-list">
-    <li>
-        <strong>企业数字资产的安全风险：测度、经济后果与治理机制研究</strong><br> 
-        主持人，国家自然科学基金青年项目，2023
-    </li>
-    <li>
-        <strong>推进数字经济与实体经济有效融合的制度设计与实现路径研究</strong><br>
-        主要成员（子课题负责人），国家社会科学基金重大项目，2023
-    </li>
-</ul>
-</div>
-
+</section>
+<section id="teaching">
 <div class="en">
 <h2>Teaching</h2>
 <ul>
@@ -425,145 +357,74 @@ Ultimately, I hope my work, whether in research, teaching, or service, contribut
     </li>
 </ul>
 </div>
+</section>
 
-    
-<div class="en">
-<h2>Student Training</h2>
-<ul>
-    <li>
-        From 2022 to 2025, supervised more than 30 undergraduate students, among whom 3 were awarded Outstanding Undergraduate Thesis at university or school level 
-    </li>
-    <li>
-        In 2025, supervised MPAcc students who won the Special Prize in the 11th National MPAcc Student Case Competition
-    </li>
-    <li>
-        In 2026, supervised or co-supervised 2 undergraduate Innovation Training Programs funded at the national level
-    </li>
+<section id="supervision">
+<h2><span class="en" lang="en">Student Supervision</span><span class="cn" lang="zh-CN">学生培养</span></h2>
+<ul class="dates">
+  <li><span class="year">2026</span><div><span class="en" lang="en">Supervised one and co-supervised another nationally funded undergraduate innovation project.</span><span class="cn" lang="zh-CN">指导学生获批国家级大学生创新创业训练计划项目2项，其中独立指导1项、参与指导1项。</span></div></li>
+  <li><span class="year">2025</span><div><span class="en" lang="en">Advised an MPAcc team that won the Special Prize at the 11th National MPAcc Student Case Competition.</span><span class="cn" lang="zh-CN">指导学生团队获第十一届全国MPAcc学生案例大赛特等奖。</span></div></li>
+  <li><span class="year">2022–2026</span><div><span class="en" lang="en">Supervised more than 40 undergraduate theses, three of which received outstanding thesis awards at the university or school level.</span><span class="cn" lang="zh-CN">累计指导本科毕业论文40余篇，其中3篇获评校级或院级优秀毕业论文。</span></div></li>
 </ul>
-</div>
+</section>
 
-<div class="cn">
-<h2>学生培养</h2>
-<ul>
-    <li>
-       2022年-2025年，共指导30余名本科生，其中3名本科生获校级/院级优秀毕业论文
-    </li>
-    <li>
-        2025年，指导MPAcc学生参加第十一届全国MPAcc学生案例大赛，获特等奖
-    </li>
-    <li>
-        2026年，指导/参与指导本科生大创项目，获批2项国家级立项
-    </li>
+<section id="service">
+<h2><span class="en" lang="en">Academic Service</span><span class="cn" lang="zh-CN">学术服务</span></h2>
+<h3><span class="en" lang="en">Ad Hoc Reviewer</span><span class="cn" lang="zh-CN">期刊匿名审稿人</span></h3>
+<p><em>Contemporary Accounting Research, Journal of Business Research, The British Accounting Review, Pacific-Basin Finance Journal, China Journal of Accounting Research</em></p>
+</section>
+
+<section id="administration">
+<h2><span class="en" lang="en">Administrative Service</span><span class="cn" lang="zh-CN">行政服务</span></h2>
+<ul class="dates">
+  <li><span class="year"><span class="en" lang="en">2024–present</span><span class="cn" lang="zh-CN">2024年至今</span></span><div><span class="en" lang="en">Assistant Head, Department of Accounting, responsible for undergraduate education</span><span class="cn" lang="zh-CN">暨南大学管理学院会计学系主任助理（分管本科教育教学事务）</span></div></li>
+  <li><span class="year"><span class="en" lang="en">2024–present</span><span class="cn" lang="zh-CN">2024年至今</span></span><div><span class="en" lang="en">Deputy Director, MPAcc Center</span><span class="cn" lang="zh-CN">暨南大学管理学院MPAcc中心副主任</span></div></li>
+  <li><span class="year"><span class="en" lang="en">2026–present</span><span class="cn" lang="zh-CN">2026年至今</span></span><div><span class="en" lang="en">Deputy Director, Center for Digital Accounting and Artificial Intelligence</span><span class="cn" lang="zh-CN">暨南大学管理学院数智会计与人工智能研究中心副主任</span></div></li>
+  <li><span class="year"><span class="en" lang="en">2025–present</span><span class="cn" lang="zh-CN">2025年至今</span></span><div><span class="en" lang="en">Advisor, Accounting Alumni Association</span><span class="cn" lang="zh-CN">暨南大学管理学院会计校友会顾问</span></div></li>
+  <li><span class="year">2025</span><div><span class="en" lang="en">Deputy Head, Publicity Committee for the Centennial Celebration of the Department of Accounting</span><span class="cn" lang="zh-CN">暨南大学会计学系百年系庆宣传组副组长</span></div></li>
 </ul>
-</div>
+</section>
 
-<div class="en">
-<h2>Academic Services</h2>
-<ul>
-    <li>Ad Hoc Reviewer, Contemporary Accounting Research</li>
-    <li>Ad Hoc Reviewer, Journal of Business Research</li>
-    <li>Ad Hoc Reviewer, The British Accounting Review</li>
-    <li>Ad Hoc Reviewer, Pacific-Basin Finance Journal</li>
+<section id="honors">
+<h2><span class="en" lang="en">Honors and Awards</span><span class="cn" lang="zh-CN">荣誉与奖励</span></h2>
+<h3><span class="en" lang="en">Academic and Teaching Awards</span><span class="cn" lang="zh-CN">科研与教学荣誉</span></h3>
+<ul class="dates">
+  <li><span class="year">2026</span><div><span class="en" lang="en">First Prize, Young Faculty Teaching Competition, Jinan University</span><span class="cn" lang="zh-CN">暨南大学青年教师教学竞赛一等奖</span></div></li>
+  <li><span class="year">2026</span><div><span class="en" lang="en">Outstanding Research Award, School of Management, Jinan University</span><span class="cn" lang="zh-CN">暨南大学管理学院科研工作先进个人</span></div></li>
+  <li><span class="year">2025</span><div><span class="en" lang="en">Outstanding Advisor Award, 11th National MPAcc Student Case Competition</span><span class="cn" lang="zh-CN">第十一届全国MPAcc学生案例大赛优秀指导教师奖</span></div></li>
+  <li><span class="year">2025</span><div><span class="en" lang="en">“Passing the Torch” Award, Department of Accounting, School of Management, Jinan University</span><span class="cn" lang="zh-CN">暨南大学管理学院会计学系薪火相传奖</span></div></li>
+  <li><span class="year">2025</span><div><span class="en" lang="en">Ideological and Political Education Award, School of Management, Jinan University</span><span class="cn" lang="zh-CN">暨南大学管理学院思政教育奖</span></div></li>
+  <li><span class="year">2024</span><div><span class="en" lang="en">Outstanding Teaching Award, School of Management, Jinan University</span><span class="cn" lang="zh-CN">暨南大学管理学院教学工作先进个人</span></div></li>
+  <li><span class="year">2024</span><div><span class="en" lang="en">Excellent Head Teacher for Undergraduate Students, Jinan University</span><span class="cn" lang="zh-CN">暨南大学优秀本科生班主任</span></div></li>
+  <li><span class="year">2024</span><div><span class="en" lang="en">“Most Beloved Teacher by Orchard Students,” International School, Jinan University</span><span class="cn" lang="zh-CN">暨南大学国际学院“果园学生最喜爱的老师”</span></div></li>
+  <li><span class="year">2023</span><div><span class="en" lang="en">Outstanding Class Advisor, School of Management, Jinan University</span><span class="cn" lang="zh-CN">暨南大学管理学院优秀班主任</span></div></li>
+  <li><span class="year">2023</span><div><span class="en" lang="en">First Place, Humanities and Social Sciences, 7th New Faculty Teaching Competition, Jinan University</span><span class="cn" lang="zh-CN">暨南大学第七届新任教师教学竞赛（人文社科组）第一名</span></div></li>
+  <li><span class="year">2022</span><div><span class="en" lang="en">First Prize, Teaching Competition, School of Management, Jinan University</span><span class="cn" lang="zh-CN">暨南大学管理学院教学竞赛第一名</span></div></li>
 </ul>
-</div>
-
-<div class="cn">
-<h2>学术服务</h2>
-<ul>
-    <li>Ad Hoc Reviewer, Contemporary Accounting Research</li>
-    <li>Ad Hoc Reviewer, Journal of Business Research</li>
-    <li>Ad Hoc Reviewer, The British Accounting Review</li>
-    <li>Ad Hoc Reviewer, Pacific-Basin Finance Journal</li>
+<h3><span class="en" lang="en">Scholarships and Academic Distinctions</span><span class="cn" lang="zh-CN">奖学金与学业荣誉</span></h3>
+<ul class="dates">
+  <li><span class="year">2016–2020</span><div><span class="en" lang="en">Graduate Research Scholarship, Nanyang Technological University</span><span class="cn" lang="zh-CN">新加坡南洋理工大学博士研究生科研奖学金</span></div></li>
+  <li><span class="year">2016</span><div><span class="en" lang="en">Dean’s List, Chinese University of Hong Kong</span><span class="cn" lang="zh-CN">香港中文大学Dean’s List</span></div></li>
+  <li><span class="year">2013</span><div><span class="en" lang="en">Zhongying Scholarship, HSBC Business School, Peking University</span><span class="cn" lang="zh-CN">北京大学汇丰商学院入学奖学金</span></div></li>
 </ul>
-</div>
+</section>
+<footer><a href="#top"><span class="en" lang="en">Back to top ↑</span><span class="cn" lang="zh-CN">返回顶部 ↑</span></a></footer>
 
-<div class="en">
-<h2>Administrative Services</h2>
-<ul>
-    <li>Assistant Head, Department of Accounting, Jinan University, 2024–Present<br>
-        <div style="margin-left: 1.5em;">
-        In charge of undergraduate teaching and administration affairs, including curriculum scheduling, graduation thesis administration, admission promotion, undergraduate teaching audit and evaluation (2025), revision of talent recruitment management policies (2025), revision of undergraduate curriculum (2026), and international reaccreditation for the Model Major (2026)
-        </div>
-    </li>
-    <li>Deputy Director, MPAcc Center, Jinan University, 2024–Present<br>
-        <div style="margin-left: 1.5em;">
-        Participated in MPAcc reaccreditation (2024), organization and supervision of the National MPAcc Student Case Competition (2025)
-        </div>
-    </li>
-    <li>Deputy Director, Center for Digital Accounting and Artificial Intelligence, Jinan University, 2026-Present
-    </li>
-    <li>Advisor, Accounting Alumni Association, Jinan University, 2025–Present
-    </li>
-    <li>Deputy Head, Publicity Committee for the Centennial Celebration of the Department of Accounting, Jinan University, 2025<br>
-        <div style="margin-left: 1.5em;">
-        Responsible for compiling the department’s historical book and promotional materials
-        </div>
-    </li>
-</ul>
-</div>
-
-<div class="cn">
-<h2>行政服务</h2>
-<ul>
-    <li>暨南大学管理学院会计学系主任助理，2024年至今<br>
-        <div style="margin-left: 1.5em;">
-        分管本科教育教学事务，包括课程安排工作、论文安排工作、招生宣传工作、本科教育教学审核评估工作（2025年）、人才引进制度管理办法修订工作（2025年）、本科人才培养方案修订工作（2026年）、样板专业国际再认证工作（2026年）等
-        </div>
-    </li>
-    <li>暨南大学管理学院会计专业硕士（MPAcc）中心副主任，2024年至今<br>
-        <div style="margin-left: 1.5em;">
-        参与MPAcc再认证工作（2024年）、案例大赛筹办与指导工作（2025年）等
-        </div>
-    </li>
-    <li>暨南大学管理学院数智会计与人工智能研究中心副主任，2026年至今<br>
-    </li>
-    <li>暨南大学管理学院会计校友会顾问，2025年至今
-    </li>
-    <li>暨南大学会计学系百年系庆宣传组副组长，2025年<br>
-        <div style="margin-left: 1.5em;">
-        负责编撰系史书籍和宣传资料
-        </div>
-    </li>
-</ul>
-</div>
-
-<div class="en">
-<h2>Honors and Awards</h2>
-<ul>
-    <li>First Prize, Young Faculty Teaching Competition, Jinan University, 2026</li>
-    <li>Outstanding Research Award, School of Management, Jinan University, 2026</li>
-    <li>Outstanding Advisor Award, 11th National MPAcc Student Case Competition, 2025</li>
-    <li>Ideological and Political Education Award, School of Management, Jinan University, 2025</li>
-    <li>Outstanding Teaching Award, School of Management, Jinan University, 2024</li>
-    <li>Excellent Head Teacher for Undergraduate Students, Jinan University, 2024</li>
-    <li>“Most Beloved Teacher by Orchard Students,” International School, Jinan University, 2024</li>
-    <li>Outstanding Class Advisor, School of Management, Jinan University, 2023</li>
-    <li>First Prize, 7th New Faculty Teaching Competition, Jinan University, 2023</li>
-    <li>First Prize, Teaching Competition, School of Management, Jinan University, 2022</li>
-    <li>Graduate Research Scholarship, Nanyang Technological University, 2016–2020</li>
-    <li>Dean’s List, Chinese University of Hong Kong, 2016</li>
-    <li>Zhongying Scholarship, HSBC Business School, Peking University, 2013</li>
-</ul>
-</div>
-
-<div class="cn">
-<h2>荣誉奖项</h2>
-<ul>
-    <li>暨南大学青年教师教学竞赛一等奖，2026</li>
-    <li>暨南大学管理学院科研工作先进个人，2026</li>
-    <li>第十一届全国MPAcc学生案例大赛优秀指导教师奖，2025</li>
-    <li>暨南大学管理学院思政教育奖，2025</li>
-    <li>暨南大学管理学院教学工作先进个人，2024</li>
-    <li>暨南大学优秀本科生班主任，2024</li>
-    <li>暨南大学国际学院“果园学生最喜爱的老师”，2024</li>
-    <li>暨南大学管理学院优秀班主任，2023</li>
-    <li>暨南大学第七届新任教师教学竞赛一等奖第一名，2023</li>
-    <li>暨南大学管理学院教学竞赛一等奖第一名，2022</li>
-    <li>新加坡南洋理工大学博士研究生科研奖学金，2016–2020</li>
-    <li>香港中文大学Dean’s List，2016</li>
-    <li>北京大学汇丰商学院入学奖学金，2013</li>
-</ul>
-</div>
-
+<script>
+const langs=document.querySelectorAll('[data-lang]');
+applyLanguage(document.documentElement.lang==='zh-CN'?'zh':'en');
+langs.forEach(link=>link.addEventListener('click',event=>{
+  if(event.ctrlKey||event.shiftKey||event.metaKey||event.altKey) return;
+  event.preventDefault();
+  const lang=link.dataset.lang;
+  const url=new URL(location.href);
+  url.searchParams.set('lang',lang);
+  try {history.replaceState(null,'',url)} catch {}
+  applyLanguage(lang);
+}));
+document.querySelectorAll('.abstract').forEach(p=>{
+  if(p.textContent.trim()) p.closest('details').hidden=false;
+});
+</script>
 </body>
 </html>
